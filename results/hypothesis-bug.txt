@@ -1,0 +1,41 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.17, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/nemo/Library/Application Support/Claude/scratch-workspaces/a44bfb02-0718-4cb7-84a8-1d9bb8cd1d95/3ca8aa5e-8276-45f4-9c8a-f570b8c887ae/scratch-2026-12-11-fa1e2e/lab13-autogen
+configfile: pyproject.toml
+plugins: platformdirs-4.14.10, cov-7.1.0, hypothesis-6.170.36
+collected 14 items
+
+tests_hypothesis/test_properties.py .............F                       [100%]
+
+=================================== FAILURES ===================================
+_______________ test_total_score_rejects_each_field_out_of_spec ________________
+
+    @settings(max_examples=300)
+>   @given(case=bad_case)
+                   ^^^
+
+tests_hypothesis/test_properties.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case = ('lab', {'att': 0, 'exam': 0, 'lab': 41, 'quiz1': 0, ...})
+
+    @settings(max_examples=300)
+    @given(case=bad_case)
+    def test_total_score_rejects_each_field_out_of_spec(case):
+        field, parts = case
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_total_score_rejects_each_field_out_of_spec(
+E           # The test always failed when commented parts were varied together.
+E           case=(field, {'att': 0, 'lab': 41, 'quiz1': 0, 'quiz2': 0, 'exam': 0}),
+E       )
+E       Explanation:
+E           These lines were always and only run by failing test cases:
+E               /Users/nemo/Library/Application Support/Claude/scratch-workspaces/a44bfb02-0718-4cb7-84a8-1d9bb8cd1d95/3ca8aa5e-8276-45f4-9c8a-f570b8c887ae/scratch-2026-12-11-fa1e2e/lab13-autogen/calc.py:66
+
+tests_hypothesis/test_properties.py:168: Failed
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-11--f181c356.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
+FAILED tests_hypothesis/test_properties.py::test_total_score_rejects_each_field_out_of_spec
+========================= 1 failed, 13 passed in 0.97s =========================
