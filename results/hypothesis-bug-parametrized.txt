@@ -1,0 +1,57 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.17, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/nemo/Library/Application Support/Claude/scratch-workspaces/a44bfb02-0718-4cb7-84a8-1d9bb8cd1d95/3ca8aa5e-8276-45f4-9c8a-f570b8c887ae/scratch-2026-12-11-fa1e2e/lab13-autogen
+configfile: pyproject.toml
+plugins: platformdirs-4.14.10, cov-7.1.0, hypothesis-6.170.36
+collected 18 items
+
+tests_hypothesis/test_properties.py ..............F...                   [100%]
+
+=================================== FAILURES ===================================
+_____________ test_total_score_rejects_each_field_out_of_spec[lab] _____________
+
+field = 'lab'
+
+    @pytest.mark.parametrize(
+>       "field", ["att", "lab", "quiz1", "quiz2", "exam"]
+                   ^^^^^^^^
+    )
+
+tests_hypothesis/test_properties.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+field = 'lab', parts = {'att': 0, 'exam': 0, 'lab': 41, 'quiz1': 0, ...}
+side = 'high', delta = 1
+
+    @pytest.mark.parametrize(
+        "field", ["att", "lab", "quiz1", "quiz2", "exam"]
+    )
+    @settings(max_examples=300)
+    @given(parts=valid_parts, side=st.sampled_from(["low", "high"]),
+           delta=st.integers(min_value=1, max_value=1000))
+    def test_total_score_rejects_each_field_out_of_spec(field, parts, side, delta):
+        lo, hi = SPEC[field]
+        parts = dict(parts)
+        parts[field] = lo - delta if side == "low" else hi + delta
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_total_score_rejects_each_field_out_of_spec(
+E           field='lab',
+E           parts={'att': 0,
+E               'lab': 0,
+E               'quiz1': 0,
+E               'quiz2': 0,
+E               'exam': 0},  # or any other generated value
+E           side='high',
+E           delta=1,
+E       )
+E       Explanation:
+E           These lines were always and only run by failing test cases:
+E               /Users/nemo/Library/Application Support/Claude/scratch-workspaces/a44bfb02-0718-4cb7-84a8-1d9bb8cd1d95/3ca8aa5e-8276-45f4-9c8a-f570b8c887ae/scratch-2026-12-11-fa1e2e/lab13-autogen/calc.py:64
+
+tests_hypothesis/test_properties.py:176: Failed
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-11--00a5282b.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
+FAILED tests_hypothesis/test_properties.py::test_total_score_rejects_each_field_out_of_spec[lab]
+========================= 1 failed, 17 passed in 1.08s =========================

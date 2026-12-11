@@ -12,7 +12,7 @@
   6. Oracle (тест-орацл)   — test_violation_always_zero
 """
 import pytest
-from hypothesis import given, assume, settings, strategies as st
+from hypothesis import given, example, settings, strategies as st
 
 import calc
 
@@ -153,17 +153,27 @@ def test_total_score_is_sum_of_parts(parts):
 
 # 3. Алдааны гэрээ — ТАЛБАР БҮРД: нэг талбарыг спекийн мужаас гадуур (доод/дээд),
 #    бусдыг нь мужид нь үүсгэнэ. Спек: «гадуур бол ValueError».
-def one_field_out_of_spec(field):
-    parts = {f: (out_of_range(f) if f == field else in_range(f)) for f in FIELDS}
-    return st.fixed_dictionaries(parts).map(lambda d: (field, d))
+#    Талбараар parametrize хийсэн тул xfail зөвхөн алдаатай (lab) талбарт үйлчилж,
+#    бусад 4 талбарын гэрээ үргэлж бүрэн шалгагдана.
+LAB_BUG = pytest.mark.xfail(
+    strict=True,
+    reason="calc.py:62 нуугдсан алдаа: лабын дээд заагийг 40 биш 50 гэж шалгадаг "
+           "(спек: лаб 0-40, гадуур бол ValueError). Hypothesis-ийн хумисан сөрөг "
+           "жишээ: lab=41, бусад 0 -> ValueError гараагүй.",
+)
 
 
-bad_case = st.sampled_from(FIELDS).flatmap(one_field_out_of_spec)
-
-
+@pytest.mark.parametrize(
+    "field", ["att", pytest.param("lab", marks=LAB_BUG), "quiz1", "quiz2", "exam"]
+)
 @settings(max_examples=300)
-@given(case=bad_case)
-def test_total_score_rejects_each_field_out_of_spec(case):
-    field, parts = case
+@given(parts=valid_parts, side=st.sampled_from(["low", "high"]),
+       delta=st.integers(min_value=1, max_value=1000))
+@example(parts={"att": 0, "lab": 0, "quiz1": 0, "quiz2": 0, "exam": 0},
+         side="high", delta=1)  # field="lab" үед: lab = 40 + 1 = 41
+def test_total_score_rejects_each_field_out_of_spec(field, parts, side, delta):
+    lo, hi = SPEC[field]
+    parts = dict(parts)
+    parts[field] = lo - delta if side == "low" else hi + delta
     with pytest.raises(ValueError):
         calc.total_score(**parts)
