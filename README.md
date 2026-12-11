@@ -191,7 +191,7 @@ python covpct.py results/cov-hypothesis.json
 
 | # | Тест | Алдааны мөр | Аль нь буруу | Юу хийсэн |
 |---|---|---|---|---|
-| 1 | AI1 `test_total_score_out_of_range_raises[args3]` — `(0, 40.01, 0, 0, 0)` | `DID NOT RAISE <class 'ValueError'>` (test_calc.py:183) | **Код** (спек: лаб 0-40) | `pytest.param(..., marks=LAB_BUG)` |
+| 1 | AI1 `test_total_score_out_of_range_raises[args3]` — `(0, 40.01, 0, 0, 0)` | `DID NOT RAISE <class 'ValueError'>` (test_calc.py:183) | **Код** (спек: лаб 0-40) | `pytest.param((0, 40.01, 0, 0, 0), marks=LAB_BUG)` |
 | 2 | AI1 `test_total_score_out_of_range_raises[args4]` — `(0, 41, 0, 0, 0)` | `DID NOT RAISE` | **Код** | `marks=LAB_BUG` |
 | 3 | AI1 `test_total_score_out_of_range_raises[args5]` — `(0, 50, 0, 0, 0)` | `DID NOT RAISE` | **Код** | `marks=LAB_BUG` |
 | 4 | AI1 `test_total_score_lab_over_40_cannot_exceed_100` — `(10, 50, 10, 10, 30)` | `DID NOT RAISE` (test_calc.py:189) | **Код** (нийлбэр 110 > 100) | `@LAB_BUG` |
@@ -253,7 +253,7 @@ python covpct.py results/cov-hypothesis.json
 
 ## Нэмэлт даалгавар — Сонголт 1: Mutation шүүлтүүр (mutmut 3.10.0)
 
-Багц бүрд `pyproject.toml`-ын `[tool.mutmut]` хэсгийн `pytest_add_cli_args_test_selection` мөрийг `["tests_<багц>/"]` болгож `mutmut run`, `mutmut results` ажиллуулсан (гаралт: `results/mutmut-<багц>.txt`). Дараа нь амьд мутант бүрийг `mutmut show`-оор задалж, зөвхөн `ValueError`-ийн **мессежийг** өөрчилсөн мутант уу, эсвэл **логикийг** өөрчилсөн мутант уу гэж ангилсан (`results/mutmut-<багц>-survivors.txt`). Эцэст нь `pyproject.toml`-ыг анхны (`["tests_hypothesis/"]`) байдалд нь буцаасан.
+Багц бүрд `pyproject.toml`-ын `[tool.mutmut]` хэсгийн `pytest_add_cli_args_test_selection` мөрийг ээлжлэн `["tests_pynguin/"]`, `["tests_hypothesis/"]`, `["tests_ai1/"]`, `["tests_ai2/"]` болгож `mutmut run`, `mutmut results` ажиллуулсан (гаралт: `results/mutmut-pynguin.txt`, `mutmut-hypothesis.txt`, `mutmut-ai1.txt`, `mutmut-ai2.txt`). Дараа нь амьд мутант бүрийг `mutmut show`-оор задалж, зөвхөн `ValueError`-ийн **мессежийг** өөрчилсөн мутант уу, эсвэл **логикийг** өөрчилсөн мутант уу гэж ангилсан (`results/mutmut-pynguin-survivors.txt` гэх мэт, багц бүрд нэг файл). Эцэст нь `pyproject.toml`-ыг анхны (`["tests_hypothesis/"]`) байдалд нь буцаасан.
 
 | Багц | Мутант | Алсан 🎉 | Амьд 🙁 | Mutation score | Амьд: мессеж / логик | Line % / Branch % |
 |---|---|---|---|---|---|---|

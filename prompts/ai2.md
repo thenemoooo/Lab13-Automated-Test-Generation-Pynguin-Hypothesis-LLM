@@ -10,20 +10,20 @@ AI 1-тэй **яг ижил** prompt (`prompts/ai1.md`-ийн Prompt 1: хэрэ
 
 ## Prompt 1b — анхны тест үүсгэлт
 
-> Read the module `.../ai2/calc.py` (its docstring is the specification). Then do this task:
+> Read the module `ai2/calc.py` (its docstring is the specification). Then do this task:
 >
 > Энэ Python модульд орчин үеийн pytest тестүүд бич: зааг утгууд, алдааны замууд, parametrize ашигла. Спецификаци нь docstring-д бий.
 >
-> Write the complete test file with the Write tool to `.../ai2/test_calc.py` (it must `import calc`; pytest runs with pythonpath=["."]). Do not run it, do not modify calc.py, use only Read and Write. When done, reply with one line: "written".
+> Write the complete test file with the Write tool to `ai2/test_calc.py` (it must `import calc`; pytest runs with pythonpath=["."]). Do not run it, do not modify calc.py, use only Read and Write. When done, reply with one line: "written".
 
-(`calc.py` нь репогийн `calc.py`-гийн яг хуулбар.)
+(`ai2/` нь Claude Code-ийн түр ажлын хавтас; тэнд байсан `calc.py` нь репогийн `calc.py`-гийн яг хуулбар, `test_calc_current.py` нь тухайн үеийн `tests_ai2/test_calc.py`-ийн хуулбар. Prompt-д бүтэн замыг өгсөн.)
 
 **Хариу:** `tests_ai2/test_calc.py`-ийн эхний хэсэг (`# Давталт 1`-ээс өмнөх). AI хариундаа «спецификацид лаб 0-40 гэсэн боловч `lab > 50`-д л алдаа өгдөг ... зориуд суулгасан алдаа байж магадгүй» гэж тэмдэглэсэн.
 Ажиллуулсан үр дүн: `results/pytest-ai2-raw.txt` — 5 failed, 90 passed; хамралт `results/cov-ai2-raw.json`.
 
 ## Prompt 2 — хамралтын давталт
 
-> Read `.../ai2/calc.py` (docstring = specification) and the existing tests `.../ai2/test_calc_current.py`.
+> Read `ai2/calc.py` (docstring = specification) and the existing tests `ai2/test_calc_current.py`.
 >
 > Таны тестүүдийн хамралт (pytest --cov=calc --cov-branch --cov-report=term-missing):
 >
@@ -35,6 +35,6 @@ AI 1-тэй **яг ижил** prompt (`prompts/ai1.md`-ийн Prompt 1: хэрэ
 >
 > Missing багана хоосон. Хамралт 100% боловч спецификацийн хувьд дутуу шалгагдсан зүйлсэд НЭМЭЛТ pytest тест бич: олон талбар нэгэн зэрэг заагт байх, float зааг (жнь 39.999, 40.0, 40.001), total_score-ийн «буцаах утга ҮРГЭЛЖ 0-100» шаардлагыг талбар бүрийн дээд заагийн хослолоор, scholarship-ийн gpa=4.0 ба credits=0 зааг. Арифметикаа сайн шалга.
 >
-> Write ONLY the new test functions (with `import pytest` and `import calc` at top) using the Write tool to `.../ai2/test_calc_extra.py`. Do not run anything, do not modify other files, use only Read and Write. Then reply with one line: "written".
+> Write ONLY the new test functions (with `import pytest` and `import calc` at top) using the Write tool to `ai2/test_calc_extra.py`. Do not run anything, do not modify other files, use only Read and Write. Then reply with one line: "written".
 
 **Хариу:** `tests_ai2/test_calc.py`-ийн `# Давталт 1` хэсэг (давхардсан `import pytest` / `import calc` мөрийг л хассан). Ажиллуулсан үр дүн: `results/pytest-ai2-iter1-raw.txt` — 201 passed, 5 xfailed (AI өөрөө шинэ лабын тестүүддээ `xfail(strict=True)` тавьсан — одоогийн файлын `LAB_BUG` загварыг дуурайсан).
