@@ -1,0 +1,121 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.17, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/nemo/Library/Application Support/Claude/scratch-workspaces/a44bfb02-0718-4cb7-84a8-1d9bb8cd1d95/3ca8aa5e-8276-45f4-9c8a-f570b8c887ae/scratch-2026-12-11-fa1e2e/lab13-autogen
+configfile: pyproject.toml
+plugins: platformdirs-4.14.10, cov-7.1.0, hypothesis-6.170.36
+collected 95 items
+
+tests_ai2/test_calc.py .....................................FF.......... [ 51%]
+..................................FFF.........                           [100%]
+
+=================================== FAILURES ===================================
+___________________ test_gpa_average_of_points[scores6-2.0] ____________________
+
+scores = [95, 75, 65, 55], expected = 2.0
+
+    @pytest.mark.parametrize(
+        "scores, expected",
+        [
+            ([95], 4.0),                 # ганц A
+            ([85], 3.0),                 # ганц B
+            ([75], 2.0),                 # ганц C
+            ([65], 1.0),                 # ганц D
+            ([55], 0.0),                 # ганц F
+            ([95, 85], 3.5),             # A + B
+            ([95, 75, 65, 55], 2.0),     # A + C + D + F -> (4+2+1+0)/4
+            ([100, 90, 80, 70, 60, 0], 2.5),  # (4+4+3+2+1+0)/6
+        ],
+    )
+    def test_gpa_average_of_points(scores, expected):
+>       assert calc.gpa(scores) == pytest.approx(expected)
+E       assert 1.75 == 2.0 ± 2.0e-06
+E         
+E         comparison failed
+E         Obtained: 1.75
+E         Expected: 2.0 ± 2.0e-06
+
+tests_ai2/test_calc.py:89: AssertionError
+___________________ test_gpa_average_of_points[scores7-2.5] ____________________
+
+scores = [100, 90, 80, 70, 60, 0], expected = 2.5
+
+    @pytest.mark.parametrize(
+        "scores, expected",
+        [
+            ([95], 4.0),                 # ганц A
+            ([85], 3.0),                 # ганц B
+            ([75], 2.0),                 # ганц C
+            ([65], 1.0),                 # ганц D
+            ([55], 0.0),                 # ганц F
+            ([95, 85], 3.5),             # A + B
+            ([95, 75, 65, 55], 2.0),     # A + C + D + F -> (4+2+1+0)/4
+            ([100, 90, 80, 70, 60, 0], 2.5),  # (4+4+3+2+1+0)/6
+        ],
+    )
+    def test_gpa_average_of_points(scores, expected):
+>       assert calc.gpa(scores) == pytest.approx(expected)
+E       assert 2.3333333333333335 == 2.5 ± 2.5e-06
+E         
+E         comparison failed
+E         Obtained: 2.3333333333333335
+E         Expected: 2.5 ± 2.5e-06
+
+tests_ai2/test_calc.py:89: AssertionError
+_________________ test_total_score_lab_out_of_range_raises[41] _________________
+
+lab = 41
+
+    @pytest.mark.parametrize(
+        "lab",
+        [-1, 41, 42, 50, 100],
+    )
+    def test_total_score_lab_out_of_range_raises(lab):
+        # Спецификаци: лаб 0-40
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:226: Failed
+_________________ test_total_score_lab_out_of_range_raises[42] _________________
+
+lab = 42
+
+    @pytest.mark.parametrize(
+        "lab",
+        [-1, 41, 42, 50, 100],
+    )
+    def test_total_score_lab_out_of_range_raises(lab):
+        # Спецификаци: лаб 0-40
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:226: Failed
+_________________ test_total_score_lab_out_of_range_raises[50] _________________
+
+lab = 50
+
+    @pytest.mark.parametrize(
+        "lab",
+        [-1, 41, 42, 50, 100],
+    )
+    def test_total_score_lab_out_of_range_raises(lab):
+        # Спецификаци: лаб 0-40
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:226: Failed
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.11.17-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai2-raw.json
+=========================== short test summary info ============================
+FAILED tests_ai2/test_calc.py::test_gpa_average_of_points[scores6-2.0] - asse...
+FAILED tests_ai2/test_calc.py::test_gpa_average_of_points[scores7-2.5] - asse...
+FAILED tests_ai2/test_calc.py::test_total_score_lab_out_of_range_raises[41]
+FAILED tests_ai2/test_calc.py::test_total_score_lab_out_of_range_raises[42]
+FAILED tests_ai2/test_calc.py::test_total_score_lab_out_of_range_raises[50]
+========================= 5 failed, 90 passed in 0.30s =========================

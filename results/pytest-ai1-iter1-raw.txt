@@ -1,0 +1,94 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.17, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/nemo/Library/Application Support/Claude/scratch-workspaces/a44bfb02-0718-4cb7-84a8-1d9bb8cd1d95/3ca8aa5e-8276-45f4-9c8a-f570b8c887ae/scratch-2026-12-11-fa1e2e/lab13-autogen
+configfile: pyproject.toml
+plugins: platformdirs-4.14.10, cov-7.1.0, hypothesis-6.170.36
+collected 174 items
+
+tests_ai1/test_calc.py ................................................. [ 28%]
+....................................xxx........x..........FFFFF......F.. [ 69%]
+.....................................................                    [100%]
+
+=================================== FAILURES ===================================
+_____________ test_total_score_lab_float_boundary_rejected[40.001] _____________
+
+lab = 40.001
+
+    @pytest.mark.parametrize("lab", [40.001, 40.01, 45.5, 49.999, 50.0, -0.001])
+    def test_total_score_lab_float_boundary_rejected(lab):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:256: Failed
+_____________ test_total_score_lab_float_boundary_rejected[40.01] ______________
+
+lab = 40.01
+
+    @pytest.mark.parametrize("lab", [40.001, 40.01, 45.5, 49.999, 50.0, -0.001])
+    def test_total_score_lab_float_boundary_rejected(lab):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:256: Failed
+______________ test_total_score_lab_float_boundary_rejected[45.5] ______________
+
+lab = 45.5
+
+    @pytest.mark.parametrize("lab", [40.001, 40.01, 45.5, 49.999, 50.0, -0.001])
+    def test_total_score_lab_float_boundary_rejected(lab):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:256: Failed
+_____________ test_total_score_lab_float_boundary_rejected[49.999] _____________
+
+lab = 49.999
+
+    @pytest.mark.parametrize("lab", [40.001, 40.01, 45.5, 49.999, 50.0, -0.001])
+    def test_total_score_lab_float_boundary_rejected(lab):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:256: Failed
+______________ test_total_score_lab_float_boundary_rejected[50.0] ______________
+
+lab = 50.0
+
+    @pytest.mark.parametrize("lab", [40.001, 40.01, 45.5, 49.999, 50.0, -0.001])
+    def test_total_score_lab_float_boundary_rejected(lab):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:256: Failed
+____ test_total_score_multiple_fields_at_or_beyond_boundary_rejected[args1] ____
+
+args = (10, 40.001, 10, 10, 30)
+
+    @pytest.mark.parametrize(
+        "args",
+        [
+            (10.001, 40, 10, 10, 30),
+            (10, 40.001, 10, 10, 30),
+            (10, 40, 10.001, 10, 30),
+            (10, 40, 10, 10.001, 30),
+            (10, 40, 10, 10, 30.001),
+            (10.001, 40.001, 10.001, 10.001, 30.001),
+            (-0.001, -0.001, -0.001, -0.001, -0.001),
+            (10, 40, 10, 10, -0.001),
+            (10, 40, -0.001, 10, 30),
+            (10, 40, 10, -0.001, 30),
+        ],
+    )
+    def test_total_score_multiple_fields_at_or_beyond_boundary_rejected(args):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:289: Failed
+=========================== short test summary info ============================
+FAILED tests_ai1/test_calc.py::test_total_score_lab_float_boundary_rejected[40.001]
+FAILED tests_ai1/test_calc.py::test_total_score_lab_float_boundary_rejected[40.01]
+FAILED tests_ai1/test_calc.py::test_total_score_lab_float_boundary_rejected[45.5]
+FAILED tests_ai1/test_calc.py::test_total_score_lab_float_boundary_rejected[49.999]
+FAILED tests_ai1/test_calc.py::test_total_score_lab_float_boundary_rejected[50.0]
+FAILED tests_ai1/test_calc.py::test_total_score_multiple_fields_at_or_beyond_boundary_rejected[args1]
+=================== 6 failed, 164 passed, 4 xfailed in 0.30s ===================

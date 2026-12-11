@@ -164,3 +164,61 @@ python covpct.py results/cov-hypothesis.json
 | Дутуу мөр | 63 (`raise ValueError("Лаб 0-40 хооронд")`) |
 
 Сонирхолтой нь дутуу мөр нь **яг алдаатай талбарын** `raise`: `lab` параметр `@example` дээр унаж (xfail) зогсдог тул `lab < 0` замыг санамсаргүй үүсгэлт хүрдэггүй.
+
+---
+
+## Хэсэг C: LLM — хоёр AI-гийн уралдаан
+
+| | AI 1 | AI 2 |
+|---|---|---|
+| Туслах / загвар | Claude **Sonnet 5.5** (`claude-sonnet-5-5`) | Claude **Haiku 5.5** (`claude-haiku-5-5`) |
+| Хэрэгсэл | Claude Code (desktop) дэд агент | Claude Code (desktop) дэд агент |
+| Prompt-ууд | `prompts/ai1.md` | `prompts/ai2.md` |
+| Тестийн багц | `tests_ai1/test_calc.py` | `tests_ai2/test_calc.py` |
+
+Хоёр AI-д **ижил** анхны prompt («Энэ Python модульд орчин үеийн pytest тестүүд бич: зааг утгууд, алдааны замууд, parametrize ашигла. Спецификаци нь docstring-д бий.») ба `calc.py`-г спецификацитай нь бүтнээр өгсөн. *Тэмдэглэл:* хоёр туслах хоёулаа Anthropic-ийн Claude гэр бүлийн, гэхдээ өөр хэмжээ/чадвартай хоёр загвар (Sonnet — дунд, Haiku — жижиг). Миний ажлын орчинд өөр үйлдвэрлэгчийн (ChatGPT, Copilot) туслах холбогдоогүй байсан тул ийм сонголт хийсэн.
+
+### Анхны ажиллуулалт (AI-гийн гаралт, засваргүй)
+
+| | Тест | Үр дүн | Line % | Branch % | Эх файл |
+|---|---|---|---|---|---|
+| AI 1 (Sonnet) | 101 | 4 failed, 97 passed | 39/39 = 100.0% | 30/30 = 100.0% | `results/pytest-ai1-raw.txt`, `cov-ai1-raw.json` |
+| AI 2 (Haiku) | 95 | 5 failed, 90 passed | 39/39 = 100.0% | 30/30 = 100.0% | `results/pytest-ai2-raw.txt`, `cov-ai2-raw.json` |
+
+### Улаан тестүүдийн засварын бүртгэл
+
+Улаан тест бүрийг `calc.py`-гийн толгойн тайлбартай (спек) тулгасан. «Код буруу» гэсэн тестийг **устгаагүй**, `LAB_BUG = pytest.mark.xfail(strict=True, reason="calc.py:62 — lab > 50 гэж шалгадаг, спек: лаб 0-40 ...")`-ээр тэмдэглэсэн.
+
+| # | Тест | Алдааны мөр | Аль нь буруу | Юу хийсэн |
+|---|---|---|---|---|
+| 1 | AI1 `test_total_score_out_of_range_raises[args3]` — `(0, 40.01, 0, 0, 0)` | `DID NOT RAISE <class 'ValueError'>` (test_calc.py:183) | **Код** (спек: лаб 0-40) | `pytest.param(..., marks=LAB_BUG)` |
+| 2 | AI1 `test_total_score_out_of_range_raises[args4]` — `(0, 41, 0, 0, 0)` | `DID NOT RAISE` | **Код** | `marks=LAB_BUG` |
+| 3 | AI1 `test_total_score_out_of_range_raises[args5]` — `(0, 50, 0, 0, 0)` | `DID NOT RAISE` | **Код** | `marks=LAB_BUG` |
+| 4 | AI1 `test_total_score_lab_over_40_cannot_exceed_100` — `(10, 50, 10, 10, 30)` | `DID NOT RAISE` (test_calc.py:189) | **Код** (нийлбэр 110 > 100) | `@LAB_BUG` |
+| 5 | AI2 `test_gpa_average_of_points[scores6-2.0]` — `[95, 75, 65, 55]` | `assert 1.75 == 2.0 ± 2.0e-06` | **AI** — hallucination: тайлбартаа `(4+2+1+0)/4` гэж зөв бичсэн ч үр дүнг 2.0 гэсэн (зөв нь 1.75) | Хүлээгдэх утгыг **1.75** болгож **ЗАССАН** |
+| 6 | AI2 `test_gpa_average_of_points[scores7-2.5]` — `[100, 90, 80, 70, 60, 0]` | `assert 2.3333333333333335 == 2.5 ± 2.5e-06` | **AI** — hallucination: `(4+4+3+2+1+0)/6 = 14/6 ≈ 2.33`, 2.5 биш | Хүлээгдэх утгыг **14 / 6** болгож **ЗАССАН** |
+| 7 | AI2 `test_total_score_lab_out_of_range_raises[41]` | `DID NOT RAISE` (test_calc.py:226) | **Код** | `pytest.param(41, marks=LAB_BUG)` |
+| 8 | AI2 `test_total_score_lab_out_of_range_raises[42]` | `DID NOT RAISE` | **Код** | `marks=LAB_BUG` |
+| 9 | AI2 `test_total_score_lab_out_of_range_raises[50]` | `DID NOT RAISE` | **Код** | `marks=LAB_BUG` |
+| 10 | AI1 (давталт) `test_total_score_lab_float_boundary_rejected[40.001, 40.01, 45.5, 49.999, 50.0]` (5 тест) | `DID NOT RAISE` (`results/pytest-ai1-iter1-raw.txt`) | **Код** | `pytest.param(v, marks=LAB_BUG)` |
+| 11 | AI1 (давталт) `test_total_score_multiple_fields_at_or_beyond_boundary_rejected[args1]` — `(10, 40.001, 10, 10, 30)` | `DID NOT RAISE` | **Код** | `marks=LAB_BUG` |
+| 12 | AI2 (давталт) `test_total_score_lab_just_above_40_raises[40.001, 45]` | — (AI өөрөө xfail тавьсан тул улаан болоогүй) | **Код** | AI-гийн тавьсан `xfail(strict=True)`-ийг хэвээр үлдээсэн |
+
+Нийт: **код буруу** — AI1-д 10, AI2-т 5 тест (бүгд нэг л нуугдсан алдаа); **AI буруу (hallucination)** — AI2-т 2 тест (арифметик), AI1-д 0. Алдааг барьсан нэг ч тестийг устгаагүй.
+
+### Хэмжүүрээр давталт (Лекц 13-ын мөчлөг)
+
+Анхны багц хоёулаа 100% / 100% хамралттай гарсан тул `term-missing`-ийн **Missing багана хоосон** байв. Давталтад үүнийг AI-д яг хэлээд, «хамралт 100% боловч спекийн хувьд дутуу шалгагдсан зүйл» (олон талбарын заагийн хослол, float зааг 39.999/40.0/40.001, «ҮРГЭЛЖ 0-100», gpa=4.0/credits=0) дээр тест нэмүүлсэн (`prompts/ai*.md`-ийн Prompt 2).
+
+| | Өмнө (xfail засварын дараа) | Дараа (давталт 1) | Хамралт өмнө → дараа |
+|---|---|---|---|
+| AI 1 | 97 passed, 4 xfailed (`pytest-ai1-before.txt`) | 164 passed, 10 xfailed (`pytest-ai1-after.txt`) | Line 39/39 = 100.0%, Branch 30/30 = 100.0% → Line 39/39 = 100.0%, Branch 30/30 = 100.0% |
+| AI 2 | 92 passed, 3 xfailed (`pytest-ai2-before.txt`) | 201 passed, 5 xfailed (`pytest-ai2-after.txt`) | Line 39/39 = 100.0%, Branch 30/30 = 100.0% → Line 39/39 = 100.0%, Branch 30/30 = 100.0% |
+
+(`results/cov-ai1-before.json`, `cov-ai1-after.json`, `cov-ai2-before.json`, `cov-ai2-after.json`; `covpct-*.txt`.)
+Хамралтын тоо өөрчлөгдөөгүй (дээд хэмжээндээ хүрсэн), гэвч давталт **алдаа илрүүлэх чадварыг** нэмсэн: AI1 нуугдсан алдааг барих тестийг 4-өөс 10 болгосон (float зааг 40.001, 49.999 зэрэг). Энэ нь хамралт хэмжүүр «хангалттай тест» гэдгийг хэлж чадахгүйн нэг жишээ.
+
+### Асуулт: аль нэг AI нуугдсан алдааг олсон уу?
+
+**Хоёулаа олсон.** AI1 (Sonnet) анхны багцдаа `(0, 50, 0, 0, 0),  # lab at the wrongly-accepted limit` гэж тайлбар бичиж, `test_total_score_lab_over_40_cannot_exceed_100` («Regression: lab limit must be 40, otherwise the total could reach 110») гэсэн тест зориулж бичсэн — өөрөөр хэлбэл кодыг уншаад спектэй зөрүүг шууд анзаарсан. AI2 (Haiku) лабын 41, 42, 50 утгыг ValueError өгөх ёстой гэж шалгаж, хариундаа «спецификацид лаб 0-40 гэсэн боловч calc.total_score нь lab > 50-д л алдаа өгдөг» гэж тэмдэглэсэн.
+**Яагаад зөвхөн спецификацийг өгсөн үед л олох боломжтой вэ:** LLM-ийн oracle нь docstring-ийн «лаб 0-40» гэсэн байгалийн хэлний шаардлага. Хэрэв зөвхөн код (`lab > 50`) өгвөл AI кодыг «зөв» гэж үзээд одоогийн зан төлөвийг тест болгох (Pynguin-тэй адил regression oracle) байсан. Спецификаци ба кодыг **хамт** уншсанаар хоёрын зөрүүг (мөн алдааны мессеж «Лаб 0-40» ба шалгалт `> 50`-ийн зөрүүг) илрүүлж чадсан. Гэхдээ AI2-ийн арифметик hallucination харуулж байгаачлан LLM-ийн oracle **өөрөө алдаатай байж болох** тул улаан тест бүрийг спектэй гараар тулгах шаардлагатай.
