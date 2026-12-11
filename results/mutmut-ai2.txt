@@ -1,0 +1,36 @@
+# mutmut 3.10.0 — багц: tests_ai2/ (pyproject.toml: pytest_add_cli_args_test_selection = ["tests_ai2/"])
+$ mutmut run
+⠧ 38/107  🎉 30 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+⠇ 56/107  🎉 41 🫥 0  ⏰ 0  🤔 0  🙁 15  🔇 0  🧙 0
+⠏ 77/107  🎉 56 🫥 0  ⏰ 0  🤔 0  🙁 21  🔇 0  🧙 0
+⠋ 107/107  🎉 81 🫥 0  ⏰ 0  🤔 0  🙁 26  🔇 0  🧙 0
+201.49 mutations/second
+$ mutmut results
+/Users/nemo/Library/Application Support/Claude/scratch-workspaces/a44bfb02-0718-4cb7-84a8-1d9bb8cd1d95/3ca8aa5e-8276-45f4-9c8a-f570b8c887ae/scratch-2026-12-11-fa1e2e/lab13-autogen/venv/lib/python3.11/site-packages/mutmut/configuration.py:189: UserWarning: The config paths_to_mutate is deprecated. Please rename it to source_paths
+  warnings.warn("The config paths_to_mutate is deprecated. Please rename it to source_paths")
+    calc.x_letter_grade__mutmut_6: survived
+    calc.x_gpa__mutmut_2: survived
+    calc.x_gpa__mutmut_3: survived
+    calc.x_gpa__mutmut_4: survived
+    calc.x_gpa__mutmut_5: survived
+    calc.x_scholarship__mutmut_9: survived
+    calc.x_scholarship__mutmut_10: survived
+    calc.x_scholarship__mutmut_11: survived
+    calc.x_scholarship__mutmut_12: survived
+    calc.x_total_score__mutmut_6: survived
+    calc.x_total_score__mutmut_7: survived
+    calc.x_total_score__mutmut_8: survived
+    calc.x_total_score__mutmut_9: survived
+    calc.x_total_score__mutmut_14: survived
+    calc.x_total_score__mutmut_15: survived
+    calc.x_total_score__mutmut_16: survived
+    calc.x_total_score__mutmut_17: survived
+    calc.x_total_score__mutmut_18: survived
+    calc.x_total_score__mutmut_30: survived
+    calc.x_total_score__mutmut_31: survived
+    calc.x_total_score__mutmut_32: survived
+    calc.x_total_score__mutmut_33: survived
+    calc.x_total_score__mutmut_39: survived
+    calc.x_total_score__mutmut_40: survived
+    calc.x_total_score__mutmut_41: survived
+    calc.x_total_score__mutmut_42: survived

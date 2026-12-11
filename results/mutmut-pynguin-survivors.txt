@@ -1,0 +1,140 @@
+# Амьд үлдсэн мутантуудын diff (ValueError мессежийн мутантыг ялгав) — багц tests_pynguin/
+## calc.x_letter_grade__mutmut_4
+-    if score < 0 or score > 100:
++    if score < 0 or score >= 100:
+## calc.x_letter_grade__mutmut_5
+-    if score < 0 or score > 100:
++    if score < 0 or score > 101:
+## calc.x_letter_grade__mutmut_7
+-    if score >= 90:
++    if score > 90:
+## calc.x_letter_grade__mutmut_8
+-    if score >= 90:
++    if score >= 91:
+## calc.x_letter_grade__mutmut_11
+-    if score >= 80:
++    if score > 80:
+## calc.x_letter_grade__mutmut_12
+-    if score >= 80:
++    if score >= 81:
+## calc.x_letter_grade__mutmut_15
+-    if score >= 70:
++    if score > 70:
+## calc.x_letter_grade__mutmut_16
+-    if score >= 70:
++    if score >= 71:
+## calc.x_letter_grade__mutmut_19
+-    if score >= 60:
++    if score > 60:
+## calc.x_letter_grade__mutmut_20
+-    if score >= 60:
++    if score >= 61:
+## calc.x_scholarship__mutmut_3
+-    if gpa_val < 0 or gpa_val > 4 or credits < 0:
++    if gpa_val <= 0 or gpa_val > 4 or credits < 0:
+## calc.x_scholarship__mutmut_4
+-    if gpa_val < 0 or gpa_val > 4 or credits < 0:
++    if gpa_val < 1 or gpa_val > 4 or credits < 0:
+## calc.x_scholarship__mutmut_6
+-    if gpa_val < 0 or gpa_val > 4 or credits < 0:
++    if gpa_val < 0 or gpa_val > 5 or credits < 0:
+## calc.x_scholarship__mutmut_15
+-    if gpa_val >= 3.8 and credits >= 15:
++    if gpa_val > 3.8 and credits >= 15:
+## calc.x_scholarship__mutmut_16
+-    if gpa_val >= 3.8 and credits >= 15:
++    if gpa_val >= 4.8 and credits >= 15:
+## calc.x_scholarship__mutmut_17
+-    if gpa_val >= 3.8 and credits >= 15:
++    if gpa_val >= 3.8 and credits > 15:
+## calc.x_scholarship__mutmut_18
+-    if gpa_val >= 3.8 and credits >= 15:
++    if gpa_val >= 3.8 and credits >= 16:
+## calc.x_scholarship__mutmut_19
+-        return 100
++        return 101
+## calc.x_scholarship__mutmut_21
+-    if gpa_val >= 3.4 and credits >= 12:
++    if gpa_val > 3.4 and credits >= 12:
+## calc.x_scholarship__mutmut_22
+-    if gpa_val >= 3.4 and credits >= 12:
++    if gpa_val >= 4.4 and credits >= 12:
+## calc.x_scholarship__mutmut_23
+-    if gpa_val >= 3.4 and credits >= 12:
++    if gpa_val >= 3.4 and credits > 12:
+## calc.x_scholarship__mutmut_24
+-    if gpa_val >= 3.4 and credits >= 12:
++    if gpa_val >= 3.4 and credits >= 13:
+## calc.x_scholarship__mutmut_25
+-        return 70
++        return 71
+## calc.x_scholarship__mutmut_26
+-    if gpa_val >= 3.0:
++    if gpa_val > 3.0:
+## calc.x_scholarship__mutmut_27
+-    if gpa_val >= 3.0:
++    if gpa_val >= 4.0:
+## calc.x_total_score__mutmut_2
+-    if att < 0 or att > 10:
++    if att <= 0 or att > 10:
+## calc.x_total_score__mutmut_3
+-    if att < 0 or att > 10:
++    if att < 1 or att > 10:
+## calc.x_total_score__mutmut_4
+-    if att < 0 or att > 10:
++    if att < 0 or att >= 10:
+## calc.x_total_score__mutmut_5
+-    if att < 0 or att > 10:
++    if att < 0 or att > 11:
+## calc.x_total_score__mutmut_11
+-    if lab < 0 or lab > 50:
++    if lab <= 0 or lab > 50:
+## calc.x_total_score__mutmut_12
+-    if lab < 0 or lab > 50:
++    if lab < 1 or lab > 50:
+## calc.x_total_score__mutmut_13
+-    if lab < 0 or lab > 50:
++    if lab < 0 or lab >= 50:
+## calc.x_total_score__mutmut_14
+-    if lab < 0 or lab > 50:
++    if lab < 0 or lab > 51:
+## calc.x_total_score__mutmut_21
+-    if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
++    if quiz1 < 0 and quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
+## calc.x_total_score__mutmut_22
+-    if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
++    if quiz1 <= 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
+## calc.x_total_score__mutmut_23
+-    if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
++    if quiz1 < 1 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
+## calc.x_total_score__mutmut_24
+-    if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
++    if quiz1 < 0 or quiz1 >= 10 or quiz2 < 0 or quiz2 > 10:
+## calc.x_total_score__mutmut_25
+-    if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
++    if quiz1 < 0 or quiz1 > 11 or quiz2 < 0 or quiz2 > 10:
+## calc.x_total_score__mutmut_26
+-    if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
++    if quiz1 < 0 or quiz1 > 10 or quiz2 <= 0 or quiz2 > 10:
+## calc.x_total_score__mutmut_27
+-    if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
++    if quiz1 < 0 or quiz1 > 10 or quiz2 < 1 or quiz2 > 10:
+## calc.x_total_score__mutmut_28
+-    if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
++    if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 >= 10:
+## calc.x_total_score__mutmut_29
+-    if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
++    if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 11:
+## calc.x_total_score__mutmut_35
+-    if exam < 0 or exam > 30:
++    if exam <= 0 or exam > 30:
+## calc.x_total_score__mutmut_36
+-    if exam < 0 or exam > 30:
++    if exam < 1 or exam > 30:
+## calc.x_total_score__mutmut_37
+-    if exam < 0 or exam > 30:
++    if exam < 0 or exam >= 30:
+## calc.x_total_score__mutmut_38
+-    if exam < 0 or exam > 30:
++    if exam < 0 or exam > 31:
+НИЙТ амьд: 71 = мессежийн мутант 25 + логикийн мутант 46

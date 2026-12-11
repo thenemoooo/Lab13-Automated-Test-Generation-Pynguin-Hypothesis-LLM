@@ -1,0 +1,5 @@
+# Амьд үлдсэн мутантуудын diff (ValueError мессежийн мутантыг ялгав) — багц tests_ai2/
+## calc.x_total_score__mutmut_14
+-    if lab < 0 or lab > 50:
++    if lab < 0 or lab > 51:
+НИЙТ амьд: 26 = мессежийн мутант 25 + логикийн мутант 1

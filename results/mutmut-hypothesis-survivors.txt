@@ -1,0 +1,71 @@
+# Амьд үлдсэн мутантуудын diff (ValueError мессежийн мутантыг ялгав) — багц tests_hypothesis/
+## calc.x_letter_grade__mutmut_7
+-    if score >= 90:
++    if score > 90:
+## calc.x_letter_grade__mutmut_8
+-    if score >= 90:
++    if score >= 91:
+## calc.x_letter_grade__mutmut_11
+-    if score >= 80:
++    if score > 80:
+## calc.x_letter_grade__mutmut_12
+-    if score >= 80:
++    if score >= 81:
+## calc.x_letter_grade__mutmut_15
+-    if score >= 70:
++    if score > 70:
+## calc.x_letter_grade__mutmut_16
+-    if score >= 70:
++    if score >= 71:
+## calc.x_letter_grade__mutmut_19
+-    if score >= 60:
++    if score > 60:
+## calc.x_letter_grade__mutmut_20
+-    if score >= 60:
++    if score >= 61:
+## calc.x_scholarship__mutmut_14
+-    if gpa_val >= 3.8 and credits >= 15:
++    if gpa_val >= 3.8 or credits >= 15:
+## calc.x_scholarship__mutmut_15
+-    if gpa_val >= 3.8 and credits >= 15:
++    if gpa_val > 3.8 and credits >= 15:
+## calc.x_scholarship__mutmut_16
+-    if gpa_val >= 3.8 and credits >= 15:
++    if gpa_val >= 4.8 and credits >= 15:
+## calc.x_scholarship__mutmut_17
+-    if gpa_val >= 3.8 and credits >= 15:
++    if gpa_val >= 3.8 and credits > 15:
+## calc.x_scholarship__mutmut_18
+-    if gpa_val >= 3.8 and credits >= 15:
++    if gpa_val >= 3.8 and credits >= 16:
+## calc.x_scholarship__mutmut_20
+-    if gpa_val >= 3.4 and credits >= 12:
++    if gpa_val >= 3.4 or credits >= 12:
+## calc.x_scholarship__mutmut_21
+-    if gpa_val >= 3.4 and credits >= 12:
++    if gpa_val > 3.4 and credits >= 12:
+## calc.x_scholarship__mutmut_22
+-    if gpa_val >= 3.4 and credits >= 12:
++    if gpa_val >= 4.4 and credits >= 12:
+## calc.x_scholarship__mutmut_23
+-    if gpa_val >= 3.4 and credits >= 12:
++    if gpa_val >= 3.4 and credits > 12:
+## calc.x_scholarship__mutmut_24
+-    if gpa_val >= 3.4 and credits >= 12:
++    if gpa_val >= 3.4 and credits >= 13:
+## calc.x_scholarship__mutmut_26
+-    if gpa_val >= 3.0:
++    if gpa_val > 3.0:
+## calc.x_scholarship__mutmut_27
+-    if gpa_val >= 3.0:
++    if gpa_val >= 4.0:
+## calc.x_total_score__mutmut_10
+-    if lab < 0 or lab > 50:
++    if lab < 0 and lab > 50:
+## calc.x_total_score__mutmut_13
+-    if lab < 0 or lab > 50:
++    if lab < 0 or lab >= 50:
+## calc.x_total_score__mutmut_14
+-    if lab < 0 or lab > 50:
++    if lab < 0 or lab > 51:
+НИЙТ амьд: 48 = мессежийн мутант 25 + логикийн мутант 23

@@ -1,0 +1,81 @@
+# mutmut 3.10.0 — багц: tests_pynguin/ (pyproject.toml: pytest_add_cli_args_test_selection = ["tests_pynguin/"])
+$ mutmut run
+⠼ 13/107  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+⠴ 43/107  🎉 18 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+⠦ 73/107  🎉 22 🫥 0  ⏰ 0  🤔 0  🙁 51  🔇 0  🧙 0
+⠧ 107/107  🎉 36 🫥 0  ⏰ 0  🤔 0  🙁 71  🔇 0  🧙 0
+267.52 mutations/second
+$ mutmut results
+/Users/nemo/Library/Application Support/Claude/scratch-workspaces/a44bfb02-0718-4cb7-84a8-1d9bb8cd1d95/3ca8aa5e-8276-45f4-9c8a-f570b8c887ae/scratch-2026-12-11-fa1e2e/lab13-autogen/venv/lib/python3.11/site-packages/mutmut/configuration.py:189: UserWarning: The config paths_to_mutate is deprecated. Please rename it to source_paths
+  warnings.warn("The config paths_to_mutate is deprecated. Please rename it to source_paths")
+    calc.x_letter_grade__mutmut_4: survived
+    calc.x_letter_grade__mutmut_5: survived
+    calc.x_letter_grade__mutmut_6: survived
+    calc.x_letter_grade__mutmut_7: survived
+    calc.x_letter_grade__mutmut_8: survived
+    calc.x_letter_grade__mutmut_11: survived
+    calc.x_letter_grade__mutmut_12: survived
+    calc.x_letter_grade__mutmut_15: survived
+    calc.x_letter_grade__mutmut_16: survived
+    calc.x_letter_grade__mutmut_19: survived
+    calc.x_letter_grade__mutmut_20: survived
+    calc.x_gpa__mutmut_2: survived
+    calc.x_gpa__mutmut_3: survived
+    calc.x_gpa__mutmut_4: survived
+    calc.x_gpa__mutmut_5: survived
+    calc.x_scholarship__mutmut_3: survived
+    calc.x_scholarship__mutmut_4: survived
+    calc.x_scholarship__mutmut_6: survived
+    calc.x_scholarship__mutmut_9: survived
+    calc.x_scholarship__mutmut_10: survived
+    calc.x_scholarship__mutmut_11: survived
+    calc.x_scholarship__mutmut_12: survived
+    calc.x_scholarship__mutmut_15: survived
+    calc.x_scholarship__mutmut_16: survived
+    calc.x_scholarship__mutmut_17: survived
+    calc.x_scholarship__mutmut_18: survived
+    calc.x_scholarship__mutmut_19: survived
+    calc.x_scholarship__mutmut_21: survived
+    calc.x_scholarship__mutmut_22: survived
+    calc.x_scholarship__mutmut_23: survived
+    calc.x_scholarship__mutmut_24: survived
+    calc.x_scholarship__mutmut_25: survived
+    calc.x_scholarship__mutmut_26: survived
+    calc.x_scholarship__mutmut_27: survived
+    calc.x_total_score__mutmut_2: survived
+    calc.x_total_score__mutmut_3: survived
+    calc.x_total_score__mutmut_4: survived
+    calc.x_total_score__mutmut_5: survived
+    calc.x_total_score__mutmut_6: survived
+    calc.x_total_score__mutmut_7: survived
+    calc.x_total_score__mutmut_8: survived
+    calc.x_total_score__mutmut_9: survived
+    calc.x_total_score__mutmut_11: survived
+    calc.x_total_score__mutmut_12: survived
+    calc.x_total_score__mutmut_13: survived
+    calc.x_total_score__mutmut_14: survived
+    calc.x_total_score__mutmut_15: survived
+    calc.x_total_score__mutmut_16: survived
+    calc.x_total_score__mutmut_17: survived
+    calc.x_total_score__mutmut_18: survived
+    calc.x_total_score__mutmut_21: survived
+    calc.x_total_score__mutmut_22: survived
+    calc.x_total_score__mutmut_23: survived
+    calc.x_total_score__mutmut_24: survived
+    calc.x_total_score__mutmut_25: survived
+    calc.x_total_score__mutmut_26: survived
+    calc.x_total_score__mutmut_27: survived
+    calc.x_total_score__mutmut_28: survived
+    calc.x_total_score__mutmut_29: survived
+    calc.x_total_score__mutmut_30: survived
+    calc.x_total_score__mutmut_31: survived
+    calc.x_total_score__mutmut_32: survived
+    calc.x_total_score__mutmut_33: survived
+    calc.x_total_score__mutmut_35: survived
+    calc.x_total_score__mutmut_36: survived
+    calc.x_total_score__mutmut_37: survived
+    calc.x_total_score__mutmut_38: survived
+    calc.x_total_score__mutmut_39: survived
+    calc.x_total_score__mutmut_40: survived
+    calc.x_total_score__mutmut_41: survived
+    calc.x_total_score__mutmut_42: survived
